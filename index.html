@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قبل ما تضغط — توعية بالأمان الرقمي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+:root{--bg:#07111f;--card:#0e1c2e;--card2:#12243a;--text:#f5f8ff;--muted:#aebbd0;--accent:#45e0a8;--accent2:#6aa8ff;--danger:#ff6b7a;--warning:#ffd166}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,Arial,sans-serif;background:radial-gradient(circle at 15% 10%,#12345a 0,transparent 28%),radial-gradient(circle at 85% 25%,#123b35 0,transparent 25%),var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+.container{width:min(1100px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:10;background:rgba(7,17,31,.78);backdrop-filter:blur(14px);border-bottom:1px solid #20324a}
+.navin{height:70px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:1.25rem}.logo span{color:var(--accent)}
+.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.92rem}.navlinks a:hover{color:#fff}
+.hero{padding:80px 0 55px;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border:1px solid #2c4b68;border-radius:999px;background:#0b1a2b;color:#bcd3ef;font-size:.82rem}
+h1{font-size:clamp(2.3rem,6vw,4.8rem);line-height:1.12;margin:18px 0}.hero h1 span{color:var(--accent)}
+.lead{font-size:1.08rem;line-height:2;color:var(--muted);max-width:650px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:13px;padding:13px 21px;font:700 1rem Cairo;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--accent);color:#062015}.secondary{background:#162940;color:#fff;border:1px solid #2b4665;margin-right:8px}
+.heroBtns{margin-top:24px}
+.phone{background:linear-gradient(145deg,#172c46,#091522);border:1px solid #31506f;border-radius:30px;padding:14px;box-shadow:0 25px 70px #0007;transform:rotate(2deg)}
+.screen{border-radius:21px;background:#07111f;padding:25px;min-height:360px}
+.shield{font-size:6rem;text-align:center;margin:20px 0}.urlbox{background:#10243a;border-radius:12px;padding:13px;color:#8fd9ff;direction:ltr;text-align:left;font-size:.8rem}.scan{margin-top:18px;background:#0f2a27;color:var(--accent);padding:14px;border-radius:12px;text-align:center}
+section{padding:65px 0}.sectionTitle{text-align:center;margin-bottom:35px}.sectionTitle h2{font-size:2rem;margin:0 0 8px}.sectionTitle p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(160deg,#102238,#0b1828);border:1px solid #203a56;border-radius:20px;padding:25px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#3c6389}.icon{font-size:2.3rem}.card h3{margin:13px 0 8px}.card p{color:var(--muted);line-height:1.9;margin:0}
+.warning{display:grid;grid-template-columns:1fr 1fr;gap:18px}.warning .card{min-height:180px}.danger{border-color:#633542;background:linear-gradient(160deg,#281622,#111827)}.safe{border-color:#245947;background:linear-gradient(160deg,#102a28,#0b1928)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{text-align:center}.num{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:#163553;color:var(--accent);font-weight:800;font-size:1.2rem}
+.quizWrap{max-width:820px;margin:auto;background:#0c1a2b;border:1px solid #29435f;border-radius:24px;padding:30px}.progress{height:8px;background:#17283c;border-radius:20px;overflow:hidden;margin-bottom:25px}.bar{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));width:0;transition:.3s}.q{font-size:1.2rem;font-weight:700;line-height:1.8}.answers{display:grid;gap:11px;margin-top:20px}.answer{padding:14px 16px;border:1px solid #29445f;border-radius:13px;background:#102238;color:#fff;font:600 .98rem Cairo;text-align:right;cursor:pointer}.answer:hover{border-color:#69a9ff;background:#132b46}.answer.correct{border-color:var(--accent);background:#12352c}.answer.wrong{border-color:var(--danger);background:#351a25}.explain{margin-top:16px;color:#c6d3e5;line-height:1.9;background:#101f32;border-radius:13px;padding:14px;display:none}.quizBottom{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.score{font-weight:700;color:var(--accent)}
+.result{text-align:center;display:none}.result .big{font-size:4rem}.scenario{background:#0e1d30;border:1px solid #29435f;border-radius:20px;padding:25px;margin-top:15px}.scenario strong{color:var(--warning)}.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.check{padding:15px;border-radius:13px;background:#102238;border:1px solid #233e59}.check b{color:var(--accent)}
+footer{padding:35px 0;color:#8192aa;text-align:center;border-top:1px solid #1b3046}
+@media(max-width:800px){.hero,.warning{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.navlinks{display:none}}
+@media(max-width:520px){.grid,.steps,.checklist{grid-template-columns:1fr}.hero{padding-top:50px}.phone{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="container navin"><div class="logo">قبل ما <span>تضغط 🔐</span></div><div class="navlinks"><a href="#risks">المخاطر</a><a href="#rules">الحماية</a><a href="#quiz">اختبر نفسك</a></div></div></nav>
+
+<header class="container hero">
+<div>
+<div class="badge">🛡️ نشاط توعوي بالأمن السيبراني</div>
+<h1>مش كل لينك<br><span>آمن للفتح.</span></h1>
+<p class="lead">ثانية واحدة قبل الضغط ممكن تحمي جهازك وحساباتك وبياناتك. تعلّم كيف تميّز الروابط المشبوهة، وكيف تتصرف إذا وصلك ملف أو رابط غير متوقع.</p>
+<div class="heroBtns"><a class="btn primary" href="#quiz">ابدأ الاختبار 🎯</a><a class="btn secondary" href="#rules">كيف أحمي نفسي؟</a></div>
+</div>
+<div class="phone"><div class="screen"><div class="shield">🛡️</div><div class="urlbox">https://example.com/verify-account</div><div class="scan">✓ افحص الرابط قبل الضغط</div></div></div>
+</header>
+
+<section id="risks"><div class="container">
+<div class="sectionTitle"><h2>ليش لازم ننتبه؟</h2><p>الرابط المشبوه مش مجرد إزعاج؛ ممكن يكون بداية لمشكلة أمنية.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">🎣</div><h3>التصيد الإلكتروني</h3><p>قد يحاول المرسل خداعك لتدخل كلمة مرور أو معلومات خاصة في صفحة مزيفة تشبه موقعًا حقيقيًا.</p></div>
+<div class="card"><div class="icon">🦠</div><h3>البرمجيات الضارة</h3><p>بعض الروابط أو الملفات قد تقود إلى تنزيلات غير آمنة يمكن أن تضر الجهاز أو البيانات.</p></div>
+<div class="card"><div class="icon">🔑</div><h3>سرقة الحسابات</h3><p>إدخال بيانات تسجيل الدخول في موقع مزيف قد يعطي المهاجم فرصة للوصول إلى الحساب.</p></div>
+</div>
+</div></section>
+
+<section><div class="container">
+<div class="sectionTitle"><h2>مشبوه ولا آمن؟ 🤔</h2><p>تعرف على الإشارات التي تستحق التوقف عندها.</p></div>
+<div class="warning">
+<div class="card danger"><div class="icon">🚩</div><h3>علامات تحذيرية</h3><p>رابط من شخص مجهول، رسالة مستعجلة جدًا، أخطاء غريبة، نطاق غير مألوف، أو طلب كلمة مرور/رمز تحقق.</p></div>
+<div class="card safe"><div class="icon">✅</div><h3>تصرف آمن</h3><p>لا تضغط مباشرة. تحقق من المرسل، وافتح الموقع الرسمي بنفسك بدل الضغط على الرابط، ولا تدخل معلوماتك في صفحة غير موثوقة.</p></div>
+</div>
+</div></section>
+
+<section id="rules"><div class="container">
+<div class="sectionTitle"><h2>قاعدة 4 خطوات</h2><p>تذكّرها قبل أي رابط أو ملف غير متوقع.</p></div>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>توقّف</h3><p>لا تضغط بسرعة.</p></div>
+<div class="step"><div class="num">2</div><h3>تحقّق</h3><p>مين أرسل؟ وليش؟</p></div>
+<div class="step"><div class="num">3</div><h3>افحص</h3><p>تأكد من العنوان والوجهة.</p></div>
+<div class="step"><div class="num">4</div><h3>بلّغ</h3><p>إذا شكّيت، اسأل شخصًا موثوقًا.</p></div>
+</div>
+<div class="scenario"><strong>💡 مثال:</strong> وصلك رابط يقول: «مبروك! ربحت جائزة، اضغط خلال 5 دقائق». <br>أفضل تصرف؟ <b>لا تضغط لمجرد أن الرسالة مستعجلة.</b> تحقق من الجهة عبر قناة رسمية ومستقلة.</div>
+</div></section>
+
+<section id="quiz"><div class="container">
+<div class="sectionTitle"><h2>🎯 اختبر معلوماتك</h2><p>جاوب على الأسئلة وشوف نتيجتك.</p></div>
+<div class="quizWrap">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="quizBox"></div>
+<div class="result" id="result"><div class="big">🏆</div><h2 id="resultTitle"></h2><p id="resultText"></p><button class="btn primary" onclick="restart()">إعادة الاختبار 🔄</button></div>
+</div>
+</div></section>
+
+<section><div class="container">
+<div class="sectionTitle"><h2>🧠 تذكير سريع</h2><p>إذا شكّيت، خذ خطوة للخلف بدل ما تخاطر.</p></div>
+<div class="checklist">
+<div class="check">🔗 <b>الرابط:</b> هل العنوان منطقي ومألوف؟</div>
+<div class="check">👤 <b>المرسل:</b> هل كنت تتوقع الرسالة منه؟</div>
+<div class="check">⏰ <b>الاستعجال:</b> هل يحاول يخوفك أو يستعجلك؟</div>
+<div class="check">📥 <b>التنزيل:</b> لا تفتح ملفًا غير متوقع لمجرد أنه وصل إليك.</div>
+</div>
+</div></section>
+
+<footer>صُمّم كنشاط توعوي مدرسي عن الأمن السيبراني 🔐<br>الوعي الرقمي يبدأ من ضغطة محسوبة.</footer>
+
+<script>
+const questions=[
+{q:"وصلك رابط من رقم أو حساب لا تعرفه. ما التصرف الأفضل؟",a:["أفتحه لأعرف شو فيه","أرسله لصحبتي تفتحه","ما أضغط عليه وأتحقق من المرسل والجهة","أنزّل الملف الموجود فيه"],c:2,e:"الرابط غير المتوقع من جهة مجهولة يستحق الحذر. تحقق أولًا من المرسل والهدف."},
+{q:"رسالة تقول: «حسابك سيتوقف خلال 5 دقائق، اضغط هنا فورًا». ما العلامة الواضحة؟",a:["الرسالة قصيرة","استخدام الاستعجال والضغط","وجود رابط","أنها وصلت صباحًا"],c:1,e:"الاستعجال والتهديد لإجبارك على التصرف بسرعة من أساليب الخداع الشائعة."},
+{q:"إذا أردت الدخول إلى موقع بنك أو منصة، ما الخيار الأكثر أمانًا؟",a:["الضغط على أي رابط وصلني","البحث عن الموقع الرسمي أو كتابة العنوان بنفسي","استخدام رابط من تعليق مجهول","تحميل تطبيق من ملف أرسله شخص"],c:1,e:"الوصول للموقع من مصدر رسمي ومستقل يقلل احتمال الوقوع في صفحة مزيفة."},
+{q:"ماذا يمكن أن يحدث عند تنزيل ملف ضار؟",a:["لا شيء أبدًا","قد يعرّض الجهاز أو البيانات للخطر","يزيد سرعة الإنترنت","يشحن البطارية"],c:1,e:"بعض الملفات قد تحتوي على برمجيات ضارة؛ لذلك لا تفتح تنزيلات غير متوقعة."},
+{q:"أي عبارة صحيحة؟",a:["كل رابط يبدأ بـ https آمن 100%","وجود https وحده لا يعني أن الموقع موثوق","أي رابط من صديق آمن دائمًا","الرابط القصير دائمًا آمن"],c:1,e:"HTTPS يحمي الاتصال، لكنه لا يثبت وحده أن الجهة أو الموقع شرعي."},
+{q:"إذا كنت غير متأكد من رابط وصلك في مجموعة المدرسة، ماذا تفعل؟",a:["أضغط وأجرب","أطلب من شخص موثوق/المعلمة التحقق منه","أعيد إرساله للجميع","أدخل كلمة مروري لأتأكد"],c:1,e:"عندما تكون غير متأكد، اسأل شخصًا موثوقًا بدل المخاطرة."}
+];
+let i=0,score=0,answered=false;
+function render(){
+ const q=questions[i]; answered=false;
+ document.getElementById('bar').style.width=((i)/questions.length*100)+'%';
+ document.getElementById('quizBox').innerHTML=`<div class="q">${i+1}. ${q.q}</div><div class="answers">${q.a.map((x,n)=>`<button class="answer" onclick="answer(${n})">${x}</button>`).join('')}</div><div class="explain" id="exp"></div><div class="quizBottom"><span class="score">النتيجة: ${score}/${questions.length}</span><button class="btn primary" id="next" style="display:none" onclick="nextQ()">التالي ←</button></div>`;
+}
+function answer(n){
+ if(answered)return; answered=true;
+ const q=questions[i], btns=document.querySelectorAll('.answer');
+ btns[n].classList.add(n===q.c?'correct':'wrong');
+ if(n===q.c){score++;}else{btns[q.c].classList.add('correct');}
+ const exp=document.getElementById('exp');exp.style.display='block';exp.innerHTML=(n===q.c?'✅ إجابة صحيحة! ':'❌ مش هي الإجابة الأفضل. ')+q.e;
+ document.getElementById('next').style.display='inline-flex';
+ document.getElementById('bar').style.width=((i+1)/questions.length*100)+'%';
+ document.querySelector('.score').textContent=`النتيجة: ${score}/${questions.length}`;
+}
+function nextQ(){
+ i++;
+ if(i<questions.length)render(); else finish();
+}
+function finish(){
+ document.getElementById('quizBox').style.display='none';document.getElementById('result').style.display='block';
+ const pct=score/questions.length*100;
+ document.getElementById('resultTitle').textContent=pct===100?'ممتاز! أنت واعي رقميًا 👏':pct>=67?'شاطر! بس بدها شوية انتباه 👌':'بداية ممتازة—راجع القواعد وجرب مرة ثانية 💡';
+ document.getElementById('resultText').textContent=`جبت ${score} من ${questions.length}. تذكّر: لا تضغط بسرعة، تحقّق أولًا.`;
+}
+function restart(){i=0;score=0;document.getElementById('quizBox').style.display='block';document.getElementById('result').style.display='none';render();}
+render();
+</script>
+</body>
+</html>
